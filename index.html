@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guía de Fallout 1 y 2 sin perderse nada</title>
+  <meta name="description" content="Lista de misiones de Fallout 1 y 2 en español, con pasos, plazos y tu propio progreso guardado.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guía de Fallout 1 y 2 sin perderse nada">
+  <meta property="og:description" content="Misiones, pasos y plazos en español. Cada jugador lleva su propio progreso.">
+  <meta property="og:url" content="https://adriisempere.github.io/fallout-guia/">
+  <meta property="og:image" content="https://adriisempere.github.io/fallout-guia/docs/captura.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a6d'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23f0b82d' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <div class="marco">
+      <h1>Fallout sin perderse nada</h1>
+      <div class="juegos" role="group" aria-label="Juego">
+        <button type="button" data-juego="f1">Fallout</button>
+        <button type="button" data-juego="f2">Fallout 2</button>
+      </div>
+      <div class="total">
+        <progress id="barra" max="100" value="0" aria-labelledby="cuenta"></progress>
+        <span id="cuenta"></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="calendario" aria-label="Plazos del juego">
+    <div class="marco">
+      <div class="calendario-fila">
+        <label for="fecha">Fecha en el juego</label>
+        <input type="date" id="fecha">
+        <p id="proximo" aria-live="polite"></p>
+      </div>
+      <div class="regla">
+        <div id="marcas" aria-hidden="true"></div>
+        <input type="range" id="dias" min="0" step="1" aria-label="Día de juego">
+      </div>
+      <details class="lista-plazos">
+        <summary>Ver todos los plazos</summary>
+        <ul id="plazos"></ul>
+      </details>
+    </div>
+  </section>
+
+  <div class="marco cuerpo">
+    <nav class="zonas" aria-label="Zonas">
+      <label class="solo-movil" for="selector">Zona</label>
+      <select id="selector" class="solo-movil"></select>
+      <ol id="indice"></ol>
+    </nav>
+
+    <main id="contenido" tabindex="-1">
+      <div class="herramientas">
+        <input type="search" id="buscar" placeholder="Buscar misión, personaje u objeto" aria-label="Buscar en la guía">
+        <label class="interruptor"><input type="checkbox" id="abrir"> Mostrar todos los pasos</label>
+      </div>
+      <p id="sin-guardado" class="alerta" hidden>Este navegador no deja guardar el progreso. Las marcas se perderán al cerrar la página.</p>
+      <div id="vista"></div>
+    </main>
+  </div>
+
+  <footer class="marco pie">
+    <p>Guía hecha por un aficionado. Fallout es una marca de sus propietarios y esta página no está afiliada a ellos.</p>
+    <p>Basada en la información de las guías de Per Jorner
+      (<a href="https://github.com/Lemmings19/fallout-1-walkthrough">Fallout</a>,
+      <a href="https://github.com/Lemmings19/fallout-2-walkthrough">Fallout 2</a>),
+      con textos propios.</p>
+    <p>Hecha por <a href="https://github.com/adriisempere">adriisempere</a>. Los pasos aún no están todos probados en partida:
+      si ves un error, <a href="https://github.com/adriisempere/fallout-guia/issues">avisa en GitHub</a>.</p>
+  </footer>
+
+  <noscript><p class="marco">Activa JavaScript para ver la guía.</p></noscript>
+
+  <script src="data/fallout1.js"></script>
+  <script src="data/fallout2.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
